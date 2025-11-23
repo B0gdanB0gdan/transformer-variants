@@ -1,0 +1,14 @@
+model_class: NsTransformer
+model_args: 
+  enc_n_layers: 2
+  dec_n_layers: 1
+  d_model: 256
+  stat_size: 128
+  n_heads: 8
+  d_ff: 512
+  dropout: 0.1
+  seq_len: ${data.seq_len}
+  pred_len: ${data.pred_len}
+  feat_size: ${data.feat_size} #7
+  cov_size: ${data.cov_size}
+  use_decoder: True

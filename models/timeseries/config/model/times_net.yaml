@@ -1,0 +1,11 @@
+model_class: TimesNet
+model_args: 
+  n_layers: 2
+  feat_size: ${data.feat_size}
+  d_model: 64
+  d_ff: 64
+  dropout: 0.1
+  seq_len: ${data.seq_len}
+  pred_len: ${data.pred_len}
+  topk: 5
+  n_kernels: 6

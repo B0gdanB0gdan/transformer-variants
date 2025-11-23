@@ -1,0 +1,14 @@
+model_class: Patch_TST_Transformer
+model_args: 
+  patch_length: 16 
+  patch_stride: 8 
+  n_layers: 3
+  d_model: 128
+  n_heads: 16
+  d_ff: 256
+  dropout: 0.2
+  seq_len: ${data.seq_len}
+  pred_len: ${data.pred_len}
+  feat_size: ${data.feat_size}
+  self_supervised: ${train.self_supervised}
+  mask_ratio: 0.4

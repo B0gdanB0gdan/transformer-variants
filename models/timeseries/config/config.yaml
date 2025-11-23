@@ -1,0 +1,24 @@
+# model
+defaults:
+  - model: times_net
+
+data:
+  data: ETTm1
+  root_path: datasets/timeseries/ETT-small/
+  data_path: ETTm1.csv
+  features: M  # M:multivariate predict multivariate, S:univariate predict univariate, MS:multivariate predict univariate
+  target: OT
+  freq: d  # [s:secondly, t:minutely, h:hourly, d:daily, b:business days, w:weekly, m:monthly]
+  seq_len: 96
+  label_len: 0 # ${eval:'${data.seq_len} // 2'}  # used in encoder-decoder architectures
+  pred_len: 96
+  embed: timeF
+  feat_size: 7
+  cov_size: 3
+
+train:
+  epochs: 10
+  batch_size: 32
+  self_supervised: False
+  lr: 0.001
+  patience: 5
